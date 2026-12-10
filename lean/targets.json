@@ -24,6 +24,30 @@
           "value": "该猜想问，对每个允许的 $\\ell$，边界投影态的任意邻域是否都有施密特数 $\\ell+1$ 的见证，其中也包括非泛型子空间对应的投影态。"
         }
       },
+      "review": {
+        "boundary_cases": "Properness ensures positive complement dimension. The zero subspace gives an interior projection. Equality of k and ℓ and the last adjacent pair are included.",
+        "correspondence": {
+          "conclusion": "Every relative neighbourhood in the trace-one Hermitian affine space contains an element of BP at ℓ outside BP at ℓ+1.",
+          "correspondence": "Relative closedness makes the boundary condition equivalent to BP membership and closure of the relative complement. The witness difference is contained in H, so ambient and relative neighbourhoods give the same intersection test.",
+          "definitions": "Section 2, p. 6 defines the neighbourhood criterion. Section 3, pp. 7 and 9 defines the normalized blockpositive sets and identifies Schmidt rank with coefficient-matrix rank.",
+          "hypotheses": "The dimensions and subspace vary universally. The subspace is nonzero and proper. The indices satisfy 1 ≤ k ≤ ℓ < min(m,n), and the projection is on the relative boundary at k.",
+          "reviewer": "site-review-YXGR9vrHegtDEsEtPO-sGP-SccWzzkd1UitDuuGVB6U",
+          "scope": "The target covers the full Section 5 conjecture, including non-generic subspaces. Theorem 3.3 is credited for the generic case.",
+          "source_statement": "Kiem and Kye, arXiv:2608.14199v1, Section 5, p. 12, final paragraph. The introduction on p. 2 motivates the same question and defines the normalized projection."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite matrices, complex inner product spaces, orthogonal projections, rank, closure and neighbourhood filters.",
+        "domains": "Complex Euclidean space with pairs of product-basis indices represents the finite tensor product. Operators are square complex matrices and subspaces are complex submodules.",
+        "evidence": {
+          "audit_sha256": "eda28b1e3e1f06fad2e2749d602512db4a2e3f2871b62d1c1bc13087bfe237ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc4cf18b72e60971877102f1472efd976b006128159ca64a6b07a6a92cc42a31"
+        },
+        "nonvacuity": "In two-by-two dimensions take the first product basis line and k = ℓ = 1. Subtract a small positive amount in its diagonal entry and add the same amount in a second diagonal entry of the complement projection state. The perturbation has trace one and fails the test on the first basis vector.",
+        "preparer": "site-publication-d072e394dbf978c5856e5e1e983daf3392786171",
+        "reviewer": "site-review-YXGR9vrHegtDEsEtPO-sGP-SccWzzkd1UitDuuGVB6U",
+        "source_sha256": "4381d70a5aa627f5a3b61b62ce01019835dbf6355c7d3c3e877bab2319ac3b06",
+        "target_digest": "6b4a96937e0aa80418a2a5638467198296164e93195e0f24377b790e11afb39d"
+      },
       "source": {
         "authors": [
           "Young-Hoon Kiem",
@@ -35,7 +59,7 @@
         "revision": "d072e394dbf978c5856e5e1e983daf3392786171",
         "sha256": "4381d70a5aa627f5a3b61b62ce01019835dbf6355c7d3c3e877bab2319ac3b06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b4a96937e0aa80418a2a5638467198296164e93195e0f24377b790e11afb39d"
     }
   }

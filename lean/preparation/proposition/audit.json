@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one dimensions admit no index pair. For all admissible dimensions the trace-one affine slice is nonempty.",
+      "clause": "ambient",
+      "conclusion": "The witness has trace one and is Hermitian because it belongs to BP at the lower rank cap of the adjacent pair.",
+      "definitions": "Rows and columns use the product basis indexed by Fin m × Fin n. Hermiticity and trace one define the real affine slice H.",
+      "dependencies": "The matrix abbreviation, IsHermitian and Matrix.trace come from the finite complex matrix theory in Mathlib.",
+      "hypotheses": "Membership in the affine slice is the first conjunct of BP, which makes the boundary premise and the witness sets relative to H.",
+      "nonvacuity": "The identity divided by the product dimension lies in H for every admissible pair of dimensions.",
+      "quantifiers": "The outer binders range over arbitrary finite dimensions m and n. The index conditions force both dimensions to be at least two in any application.",
+      "scope_and_credit": "The affine slice is H on pp. 1 and 7 of Kiem and Kye. Section 3 uses this slice for the normalized compact blockpositive sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A full subspace has zero-dimensional complement. The zero subspace yields the maximally mixed state, which is interior in every trace-one BP set because its form is strictly positive on all unit vectors.",
+      "clause": "subspace",
+      "conclusion": "Both the premise and the conclusion use the normalized projection determined by that same E.",
+      "definitions": "Complex Euclidean space indexed by pairs represents the tensor product in its product basis. Its complex submodules represent the subspaces E.",
+      "dependencies": "Mathlib Submodule and EuclideanSpace supply the finite-dimensional complex subspace and inner product structures.",
+      "hypotheses": "The inequalities E ≠ ⊥ and E ≠ ⊤ match nonzero and proper and impose no restriction on the geometry of E.",
+      "nonvacuity": "A product basis line in two-by-two dimensions is nonzero and proper, with a three-dimensional complement.",
+      "quantifiers": "The target binds every complex subspace of the finite product space before the indices and the boundary premise.",
+      "scope_and_credit": "Section 1, p. 2 and Section 5 use this subspace parameter. The general conjecture includes non-generic subspaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector has rank zero and a zero quadratic form. At min(m,n) the rank cap includes every vector of the product space.",
+      "clause": "schmidt-rank",
+      "conclusion": "This rank determines exactly the vector tests at both levels of the adjacent inclusion.",
+      "definitions": "The coefficient in row i and column j is the coordinate x at (i,j). The rectangular matrix rank is the Schmidt rank.",
+      "dependencies": "Mathlib Matrix.of assembles the coefficients and Matrix.rank gives the rank. The pinned upstream module unfolds the same coefficient expression at lines 267–271.",
+      "hypotheses": "No norm assumption is imposed on x. The quadratic-form test applies whenever its Schmidt rank is at most the chosen index.",
+      "nonvacuity": "A product basis vector has a coefficient matrix with one nonzero entry and rank one, so low-rank tests include nonzero vectors.",
+      "quantifiers": "The rank function is defined for every product-space vector. The blockpositivity test quantifies universally over such vectors.",
+      "scope_and_credit": "The coefficient-matrix identification is stated before Theorem 3.3 on p. 9 and explains the rank tested on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the upper endpoint all vectors are tested and BP is the trace-one positive semidefinite slice. The zero vector gives a trivial test.",
+      "clause": "blockpositivity",
+      "conclusion": "A larger rank cap imposes more tests. An element in BP at ℓ and outside BP at ℓ+1 is a Schmidt number ℓ+1 witness.",
+      "definitions": "Ambient membership supplies Hermiticity. The conjugate dot product of x with Wx is real, so its real part equals the displayed form.",
+      "dependencies": "The definition uses the ambient and Schmidt-rank predicates, matrix-vector multiplication, conjugation and the real part.",
+      "hypotheses": "The used indices are k, ℓ and ℓ+1. All are positive and no larger than the smaller local dimension.",
+      "nonvacuity": "The normalized orthogonal projection and normalized identity are positive semidefinite of trace one and hence belong to each BP.",
+      "quantifiers": "At each used index the predicate tests every vector satisfying the rank cap, with weak inequalities for the cap and the quadratic form.",
+      "scope_and_credit": "Section 3, p. 7 introduces the cone and normalized slice. The conjecture uses the trace-one slice and the descending chain of those slices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional complement yields its rank-one projection directly. The full-subspace case is excluded before the inverse is used.",
+      "clause": "projection",
+      "conclusion": "After normalization the state has trace one, is positive semidefinite and has E as its kernel.",
+      "definitions": "The operator is the orthogonal projection onto Eᗮ in the product basis, multiplied by the inverse of its complex dimension.",
+      "dependencies": "Mathlib supplies the orthogonal complement, starProjection, complex Module.finrank and the conversion to a matrix via Matrix.toEuclideanLin.symm.",
+      "hypotheses": "Properness of E makes the complement dimension positive. The dimension is the trace of that orthogonal projection.",
+      "nonvacuity": "The complement of a coordinate line in the two-by-two space has dimension three. The normalized projection has diagonal entries zero and one third.",
+      "quantifiers": "Each admissible E gives a unique projection state used in the premise and as the centre of every tested neighbourhood.",
+      "scope_and_credit": "The introduction on p. 2 gives the normalization formula. Section 5 uses the same projection state as the boundary point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality k = ℓ and the endpoint ℓ = min(m,n)−1 are included. There is no adjacent pair if the smaller dimension is one.",
+      "clause": "indices",
+      "conclusion": "The target chooses the adjacent pair at ℓ and ℓ+1 for every allowed ℓ. The index k specifies the boundary premise.",
+      "definitions": "The first index chooses the set whose boundary is assumed. The second chooses the first rank cap of the adjacent pair.",
+      "dependencies": "Natural-number min implements the same dimension bound for either ordering of the tensor factors.",
+      "hypotheses": "The assumptions require k at least one, ℓ at least k and ℓ strictly below the smaller dimension. Thus ℓ+1 also belongs to the chain.",
+      "nonvacuity": "Two-by-two dimensions admit k = ℓ = 1, comparing blockpositive and positive semidefinite matrices at trace one.",
+      "quantifiers": "Both indices are universally quantified. The permitted positive integers have an exact natural-number representation.",
+      "scope_and_credit": "Section 5 gives ℓ ≥ k. The finite chain in Sections 1 and 3 supplies the upper endpoint, with m ≤ n used without loss of generality on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relative topology matters because the proper trace-one affine slice has empty interior in the full matrix space.",
+      "clause": "relative-boundary",
+      "conclusion": "A boundary projection in BP at k also lies on the boundary at larger indices. It belongs to every BP by positive semidefiniteness, and the relative complements grow.",
+      "definitions": "BP is closed in H as an intersection of closed quadratic-form tests. The relative boundary consists of members in the relative closure of H minus BP.",
+      "dependencies": "The matrix topology induces the relative topology on H. Closedness within H follows from continuity of the fixed-vector quadratic forms.",
+      "hypotheses": "For a point in H, closure of H minus BP in the full matrix space is equivalent to relative closure of that same complement.",
+      "nonvacuity": "For the complement projection of a product basis line, subtract a small positive amount on that line and add it on a second coordinate line. The trace-one perturbation fails the first product-vector test and converges back to the projection.",
+      "quantifiers": "The implication assumes that the specified projection lies on the relative boundary for each admissible first index.",
+      "scope_and_credit": "The final paragraph of p. 12 supplies the boundary premise. The adjacent pair therefore has the common boundary point used in the definition on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition covers the final pair whose smaller set is the density matrices. The projection itself belongs to both sets.",
+      "clause": "neighbourhoods",
+      "conclusion": "The difference takes the larger ℓ-blockpositive set first and the smaller (ℓ+1)-blockpositive set second. The target asserts the positive implication.",
+      "definitions": "LocallyDistinguishable expands to nonemptiness of the intersection of a neighbourhood with the difference of its two set arguments.",
+      "dependencies": "The filter 𝓝 and Set.Nonempty express the neighbourhood condition. BP and rhoPerp supply the sets and the common point.",
+      "hypotheses": "The adjacent sets lie in H. Intersecting an ambient neighbourhood with H preserves its intersection with the difference, giving the relative formulation.",
+      "nonvacuity": "The boundary hypothesis is realized by a product basis line in two-by-two dimensions. Then the conclusion requires nearby entanglement witnesses.",
+      "quantifiers": "The neighbourhood quantifier requires a witness in each neighbourhood. That witness can depend on the neighbourhood and both indices.",
+      "scope_and_credit": "Section 5, p. 12 states the general conjecture and Theorem 3.3 gives the generic case. The separate TrureTuring result proves the full frozen implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc4cf18b72e60971877102f1472efd976b006128159ca64a6b07a6a92cc42a31",
+  "repository": "lean4human/L4H-20261210-072136-15AA-kiem-kye-2026-local-distinguishability",
+  "reviewer_operation": "site-review-YXGR9vrHegtDEsEtPO-sGP-SccWzzkd1UitDuuGVB6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the dimension and subspace quantifiers, the affine space, Schmidt rank, normalized blockpositivity and projection, the admissible chain, the boundary hypothesis and the universal neighbourhood conclusion. The introduction motivates the same conjecture stated in the final paragraph. Sections 2 and 3 supply the relative topology and the ordering of the adjacent normalized sets. The source credits the generic case to Theorem 3.3.",
+  "source_digest": "4381d70a5aa627f5a3b61b62ce01019835dbf6355c7d3c3e877bab2319ac3b06",
+  "target_id": "proposition"
+}
