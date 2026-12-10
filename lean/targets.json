@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072136-15AA-kiem-kye-2026-local-distinguishability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be a nonzero proper complex subspace of $\\mathbb{C}^m\\otimes\\mathbb{C}^n$, and let $k,\\ell$ be integers with $1\\le k\\le\\ell<\\min(m,n)$. If the normalized projection state $\\rho_{E^\\perp}$ lies on the boundary of $BP_k$ relative to $H$, show that every neighbourhood of $\\rho_{E^\\perp}$ in $H$ meets $BP_\\ell\\setminus BP_{\\ell+1}$.",
+          "title": "Kiem–Kye conjecture on local distinguishability at boundary projection states",
+          "value": "The conjecture asks whether Schmidt number $\\ell+1$ witnesses can be found arbitrarily close to a boundary projection state for every admissible $\\ell$, including for non-generic subspaces."
+        },
+        "zh": {
+          "statement": "设 $E$ 是 $\\mathbb{C}^m\\otimes\\mathbb{C}^n$ 的非零真复线性子空间，整数 $k,\\ell$ 满足 $1\\le k\\le\\ell<\\min(m,n)$。若归一化投影态 $\\rho_{E^\\perp}$ 位于 $BP_k$ 在 $H$ 中的相对边界上，证明 $\\rho_{E^\\perp}$ 在 $H$ 中的每个邻域都与 $BP_\\ell\\setminus BP_{\\ell+1}$ 相交。",
+          "title": "Kiem–Kye 关于边界投影态处局部可区分性的猜想",
+          "value": "该猜想问，对每个允许的 $\\ell$，边界投影态的任意邻域是否都有施密特数 $\\ell+1$ 的见证，其中也包括非泛型子空间对应的投影态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Young-Hoon Kiem",
+          "Seung-Hyeok Kye"
+        ],
+        "locator": "arXiv:2608.14199v1, §5, p. 12, final paragraph beginning “For non-generic cases”. The neighbourhood condition is defined in §2, p. 6, and the normalized sets and finite chain are given in §3, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Kiem and Kye prove the generic-subspace case in Theorem 3.3 and give examples in §4. The fixed TrureTuring theorem KiemKyeLocalDistinguishability.result proves the full conjecture for every nonzero proper complex subspace in the stated range.",
+        "revision": "d072e394dbf978c5856e5e1e983daf3392786171",
+        "sha256": "4381d70a5aa627f5a3b61b62ce01019835dbf6355c7d3c3e877bab2319ac3b06"
+      },
+      "state": "preparing",
+      "target_digest": "6b4a96937e0aa80418a2a5638467198296164e93195e0f24377b790e11afb39d"
+    }
+  }
 }
